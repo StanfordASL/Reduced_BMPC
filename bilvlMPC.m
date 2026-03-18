@@ -502,7 +502,7 @@ function out = bilvlMPC(varargin)
                 case 1
                     [TH,~] = K1([],x,zeros(NU,1));
                 case 10
-                    [TH,~] = K1(M,x,zeros(NU,1));
+                    [TH,~] = K1(M,x,zeros(NMB*nu,1));
                 case 2
                     [TH,~] = K2([],x);
                 case 20
