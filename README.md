@@ -103,9 +103,16 @@ bilvlMPC(1);
 
 ### Step 3-A: Single OCP comparison
 
+Set `mode = -1;` in `bilvlMPC.m` and run
+
 ```matlab
-mode = -1;
 run('bilvlMPC.m')
+```
+
+Or, just
+
+```matlab
+bilvlMPC(-1);
 ```
 
 This compares P0–P3, P1(M), and P2(M) for a fixed initial state.
@@ -114,12 +121,13 @@ This compares P0–P3, P1(M), and P2(M) for a fixed initial state.
 
 ### Step 3-B: Move-blocking performance analysis
 
+In `MB_bounding.m`, select toy or quadrotor setting inside the script, and run
+
 ```matlab
 run('MB_bounding.m')
 ```
 
-* Select toy or quadrotor setting inside the script.
-* This generates:
+This generates:
 
   * Optimal values of P1(M), P2(M), and P0
   * Upper bounds proposed in the paper
@@ -128,9 +136,16 @@ run('MB_bounding.m')
 
 ### Step 3-C: Closed-loop simulation
 
+Set `mode = 0,1,2,3,10,20;` in `bilvlMPC.m` and run
+
 ```matlab
-mode = 0,1,2,3,10,20;
 run('bilvlMPC.m')
+```
+
+Or, just specify it in the argument, e.g.:
+
+```matlab
+bilvlMPC(0);
 ```
 
 This executes closed-loop simulations for the selected method and plots the results.
