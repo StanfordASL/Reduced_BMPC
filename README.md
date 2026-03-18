@@ -93,6 +93,12 @@ Available modes:
 20 : P2(M) (move-blocking reduced bilevel MPC)
 ```
 
+Or, you can specify the execution mode by giving it as an argument, e.g.:
+
+```matlab
+bilvlMPC(1);
+```
+
 ---
 
 ### Step 3-A: Single OCP comparison
