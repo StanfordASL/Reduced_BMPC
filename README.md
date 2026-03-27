@@ -1,5 +1,7 @@
 # Reduced_Bilevel_MPC
 
+!["Bilevel MPC"]("figs/bilevelMPC.png")
+
 ## Overview
 
 This repository provides MATLAB implementations of the **reduced bilevel MPC** proposed in our paper, along with several baseline methods for comparison:
