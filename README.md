@@ -1,6 +1,6 @@
 # Reduced_Bilevel_MPC
 
-!["Bilevel MPC"]("figs/bilevelMPC.png")
+![Bilevel MPC](figs/bilevelMPC.png)
 
 ## Overview
 
