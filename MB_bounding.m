@@ -51,41 +51,59 @@ hold on
 ax = gca;
 ax.YGrid = 'on';
 
-e2 = errorbar(1:numel(idx),D2_act,D2_neg,D2_pos);
+dummy2 = plot(NaN, NaN, 'LineStyle', 'none', 'Marker', 'none', ...
+    'DisplayName', '--- Data ---');
+% e2 = errorbar(1:numel(idx),D2_act,D2_neg,D2_pos);
+e2 = plot(1:numel(idx),D2_act,'b-');
 e2.Marker = 'o';
-e2.LineStyle = ':';
-e2.MarkerSize = 3;
-e2.MarkerFaceColor = 'b';
+e2.LineWidth = 1;
+e2.MarkerSize = 8;
+% e2.MarkerFaceColor = 'b';
 e2.Color = 'b';
-% e.CapSize = 15;
-e2ex = stem(D2_ex,'xb');
-e2ex.LineStyle = 'none';
+e2delta = stem(1:numel(idx),D2_dlt,':_b','LineWidth',1,'MarkerSize',9);
 
-e0 = errorbar(1,D0_act,D0_neg,D0_pos);
+% e.CapSize = 15;
+e2ex = stem(1:numel(idx),D2_ex,':xb','LineWidth',1,'MarkerSize',9);
+% e2ex.LineStyle = 'none';
+e2M = plot([0,numel(idx)+1],repmat(V2Mst-V2,[1 2]),'--b','LineWidth',1);
+
+dummy1 = plot(NaN, NaN, 'LineStyle', 'none', 'Marker', 'none', ...
+    'DisplayName', '--- Data ---');
+e1 = plot(1:numel(idx),D1_act,'o-','Color',[0 0.5 0]);
+e1.MarkerSize = 8;
+% e1.MarkerFaceColor = 'm';
+e1.LineWidth = 1;
+
+dummy0 = plot(NaN, NaN, 'LineStyle', 'none', 'Marker', 'none', ...
+    'DisplayName', '--- Data ---');
+e0 = plot(1,D0_act,'LineWidth',1);
 e0.Marker = 'o';
-e0.MarkerSize = 3;
-e0.MarkerFaceColor = 'r';
+e0.MarkerSize = 8;
+% e0.MarkerFaceColor = 'r';
 e0.LineStyle = 'none';
 e0.Color = 'r';
-e0ex = stem(D0_ex,':xr');
-e0ex.LineStyle = 'none';
+e0delta = stem(1,D0_dlt,':_r','LineWidth',1,'MarkerSize',9);
+e0ex = stem(1,D0_ex,':xr','LineWidth',1,'MarkerSize',9);
+% e0ex.LineStyle = 'none';
 
-e1 = plot(1:numel(idx),D1_act,'o:m');
-e1.MarkerSize = 3;
-e1.MarkerFaceColor = 'm';
 
-plot([0,numel(idx)+1],repmat(V2Mst-V2,2),'-g')
 stem(0,'_b');
 
 xlabel('Move-blocking $M_i$','Interpreter','latex')
 ylabel('Performance degradation and bounds','Interpreter','latex')
 
 eps = num2str(Results{1}.eps);
-legend({'$0 \leq V_2(M_i)-V_2 \leq \Delta(T\Phi^\star)$',...
-        ['$\Delta_{\varepsilon}(T\Phi^\star) \ (\varepsilon = ', eps ,')$'],...
-        '$0 \leq V_0-V_2 \leq \Delta(\Theta^\star) $',...
-        ['$\Delta_{\varepsilon}(\Theta^\star) \ (\varepsilon = ', eps ,')$'],...
-        '$V_1(M_i)-V_2$','$V_2(M^\star)-V_2$'},'Interpreter','latex')
+legend({'----------- $\mathbf{P}_2$ -----------',...
+        'Degradation: $V_2(M_i)-V_2$',...
+        'Upper bound: $\Delta(T\Phi^\star)$',...
+        ['Tighter bound: $\Delta_{\varepsilon}(T\Phi^\star) \ (\varepsilon = ', eps ,')$'],...
+        'Degradation: $V_2(M^\star)-V_2$',...
+        '----------- $\mathbf{P}_1$ -----------',...
+        'Degradation: $V_1(M_i)-V_2$',...
+        '----------- $\mathbf{P}_0$ -----------',...
+        'Degradation: $V_0-V_2$',...
+        'Upper bound: $\Delta(\Theta^\star) $',...
+        ['Tighter bound: $\Delta_{\varepsilon}(\Theta^\star) \ (\varepsilon = ', eps ,')$']},'Interpreter','latex')
 
 % ylim([0.98 1.14])
 xlim([0 numel(idx)+1]) 
@@ -97,4 +115,4 @@ sz = 10;
 fig = gcf;
 set(findall(fig, '-property', 'FontSize'), 'FontSize', sz);
 
-mysaveplot(fig,'./figs/MB',[4 4]);
+mysaveplot(fig,'./figs/MB',[5 3.5]);
