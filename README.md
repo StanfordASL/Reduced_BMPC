@@ -18,7 +18,7 @@ The code allows users to reproduce numerical results and compare control perform
 
 This repository accompanies the following paper:
 
-**"Bilevel MPC for Linear Systems: A Tractable Reduction and Continuous Bridge to Hierarchical MPC"**
+**"Bilevel MPC for Linear Systems: A Tractable Reduction and Continuous Connection to Hierarchical MPC"**
 *Submitted to IEEE CDC*
 
 The main purpose of this code is to reproduce the results presented in the paper, including:
