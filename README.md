@@ -1,3 +1,8 @@
+## Update Available
+[API release](https://github.com/StanfordASL/BilevelMPC) / [Extended preprint](https://arxiv.org/abs/2603.29265)
+
+---
+
 # Reduced_Bilevel_MPC
 
 ![Bilevel MPC](figs/bilevelMPC.png)
